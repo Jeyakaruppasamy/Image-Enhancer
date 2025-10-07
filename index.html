@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspiration Quotes — Nature Enhancer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">Inspiration Quotes — Nature Image Enhancer</h1>
+            <p class="subtitle">Upload a nature photo, adjust visual settings, add inspirational quotes, and download your enhanced image.</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="control-group">
+                    <h3>Image Source</h3>
+                    <div class="file-upload">
+                        <label for="image-upload" class="upload-btn">
+                            <i class="upload-icon">📁</i>
+                            Upload Image
+                        </label>
+                        <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                        <div class="sample-option">
+                            <input type="checkbox" id="use-sample">
+                            <label for="use-sample">Use sample image</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>Enhancements</h3>
+                    <div class="slider-control">
+                        <label>Brightness: <span id="brightness-value">1.0</span></label>
+                        <input type="range" id="brightness" min="0.0" max="2.0" step="0.01" value="1.0">
+                    </div>
+                    <div class="slider-control">
+                        <label>Contrast: <span id="contrast-value">1.0</span></label>
+                        <input type="range" id="contrast" min="0.0" max="2.0" step="0.01" value="1.0">
+                    </div>
+                    <div class="slider-control">
+                        <label>Sharpness: <span id="sharpness-value">1.0</span></label>
+                        <input type="range" id="sharpness" min="0.0" max="5.0" step="0.01" value="1.0">
+                    </div>
+                    <div class="slider-control">
+                        <label>Blur: <span id="blur-value">0.0</span></label>
+                        <input type="range" id="blur" min="0.0" max="10.0" step="0.1" value="0.0">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <h3>Border</h3>
+                    <div class="checkbox-control">
+                        <input type="checkbox" id="add-border">
+                        <label for="add-border">Add border</label>
+                    </div>
+                    <div class="slider-control border-control">
+                        <label>Border Size: <span id="border-size-value">20</span>px</label>
+                        <input type="range" id="border-size" min="0" max="200" value="20">
+                    </div>
+                    <div class="color-control">
+                        <label>Border Color:</label>
+                        <input type="color" id="border-color" value="#ffffff">
+                    </div>
+                </div>
+
+               
+                <div class="control-group">
+                    <h3>Inspiration Quote</h3>
+                    <select id="quote-select">
+                        <option value="custom">Custom Quote</option>
+                        <option value="The earth has music for those who listen.">The earth has music for those who listen.</option>
+                        <option value="Look deep into nature, and then you will understand everything better.">Look deep into nature, and then you will understand everything better.</option>
+                        <option value="In every walk with nature one receives far more than he seeks.">In every walk with nature one receives far more than he seeks.</option>
+                        <option value="Keep close to nature's heart... and break clear away, once in a while.">Keep close to nature's heart...</option>
+                        <option value="Nature does not hurry, yet everything is accomplished.">Nature does not hurry, yet everything is accomplished.</option>
+                    </select>
+                    <textarea id="custom-quote" placeholder="Enter your custom inspirational quote here..." style="display: none;"></textarea>
+                </div>
+
+                <div class="control-group">
+                    <h3>Text Settings</h3>
+                    <div class="slider-control">
+                        <label>Font Size: <span id="font-size-value">48</span></label>
+                        <input type="range" id="font-size" min="12" max="180" value="48">
+                    </div>
+                    <div class="slider-control">
+                        <label>Max Width: <span id="max-width-value">40</span> chars</label>
+                        <input type="range" id="max-width" min="20" max="120" value="40">
+                    </div>
+                    <div class="select-control">
+                        <label>Position:</label>
+                        <select id="text-position">
+                            <option value="center">Center</option>
+                            <option value="top">Top</option>
+                            <option value="bottom">Bottom</option>
+                        </select>
+                    </div>
+                    <div class="checkbox-control">
+                        <input type="checkbox" id="text-outline" checked>
+                        <label for="text-outline">Add text outline</label>
+                    </div>
+                    <div class="color-control">
+                        <label>Text Color:</label>
+                        <input type="color" id="text-color" value="#ffffff">
+                    </div>
+                    <div class="color-control">
+                        <label>Outline Color:</label>
+                        <input type="color" id="outline-color" value="#000000">
+                    </div>
+                </div>
+
+                <button id="apply-btn" class="apply-btn">Apply Edits</button>
+                <button id="download-btn" class="download-btn" disabled>Download Image</button>
+            </div>
+
+            <!-- Image Preview Area -->
+            <div class="preview-area">
+                <div class="image-container">
+                    <div class="image-box">
+                        <h3>Original Image</h3>
+                        <div id="original-container" class="image-preview">
+                            <div class="placeholder">No image selected</div>
+                            <img id="original-image" style="display: none;">
+                        </div>
+                    </div>
+                    <div class="image-box">
+                        <h3>Enhanced Image</h3>
+                        <div id="edited-container" class="image-preview">
+                            <div class="placeholder">Apply edits to see result</div>
+                            <img id="edited-image" style="display: none;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" class="loading-overlay">
+            <div class="loading-spinner"></div>
+            <p>Processing your image...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
